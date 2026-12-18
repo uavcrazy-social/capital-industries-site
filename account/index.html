@@ -15,6 +15,16 @@
 <meta content="#ff8a18" name="theme-color"/>
 <link href="/assets/site.css" rel="stylesheet"/>
 <link href="/assets/compact-rail.css?v=wiki-nav-2" rel="stylesheet"/>
+<style>
+main:has(#auth-panel:not([hidden])) .hero-compact {
+  text-align: center;
+}
+main:has(#auth-panel:not([hidden])) .account-layout,
+main:has(#auth-panel:not([hidden])) .section > .notice {
+  width: min(100%, 660px);
+  margin-inline: auto;
+}
+</style>
 </head>
 <body class="compact-theme compact-subpage">
 <header class="site-header">
