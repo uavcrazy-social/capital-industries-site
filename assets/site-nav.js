@@ -4,6 +4,10 @@
   function getNavKey() {
     const path = window.location.pathname.replace(/\/$/, "") || "/";
 
+    if (path === "/wiki" || path.startsWith("/wiki/")) {
+      return "wiki";
+    }
+
     if (path === "/store" || path.startsWith("/store/")) {
       return "store";
     }
@@ -21,6 +25,8 @@
     document.querySelectorAll("[data-nav-key]").forEach(function (link) {
       const isActive = link.getAttribute("data-nav-key") === activeKey;
       link.classList.toggle("nav-link-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
   }
 
