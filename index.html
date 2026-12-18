@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Capital Industries</title>
-<meta content="Capital Industries is a Season 4 modded Minecraft server with automation, tech progression, custom economy systems, events, creative plots, and community play." name="description"/>
+<meta content="Capital Industries is a Create multiplayer server focused on factories, freight, and player trade." name="description"/>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
@@ -14,19 +14,21 @@
 <link href="/store/" rel="prefetch"/>
 <meta content="#ff8a18" name="theme-color"/>
 <link href="/assets/site.css" rel="stylesheet"/>
+<link href="/assets/compact-rail.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="compact-theme s5-home">
 <header class="site-header">
 <div class="site-shell navbar">
 <a aria-label="Capital Industries home" class="brand" href="/">
 <img alt="" class="brand-icon" height="40" src="/assets/brand/server-icon.png" width="40"/>
 <span class="brand-text">
-<span class="brand-title">Capital Industries</span>
-<span class="brand-subtitle">Season 4</span>
+<span class="brand-title compact-brand-title">
+<span class="title-capital">Capital</span>
+<span class="title-industries">Industries</span>
+</span>
 </span>
 </a>
 <nav aria-label="Primary navigation" class="nav-links">
-<a class="nav-link nav-link-cta" data-nav-key="play" href="/download"><img alt="" class="nav-icon nav-icon-play" src="/assets/icons/play.svg"/> Play</a>
 <a class="nav-link" data-nav-key="map" href="https://map.capitalindustries.net/" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/brand/bluemap-logo.png"/> Map</a>
 <a class="nav-link" data-nav-key="discord" href="https://discord.gg/jj7fFEYYfk" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/brand/discord-logo.png"/> Discord</a>
 <a class="nav-link" data-nav-key="donate" href="https://ko-fi.com/dtmpro621" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/icons/kofi.svg"/> Donate</a>
@@ -36,110 +38,39 @@
 </nav>
 </div>
 </header>
-<main>
-<section class="site-shell hero">
-<div class="hero-copy" data-reveal="">
-<div aria-label="Server highlights" class="hero-kickers">
-<span class="kicker">Season 4</span>
-<span class="kicker">Automation</span>
-<span class="kicker">Economy</span>
-<span class="kicker">Events</span>
-</div>
-<h1 class="hero-title">Capital <span class="accent">Industries</span></h1>
-<p class="tagline">
-          A modded Minecraft server built around factory progression, tech,
-          community markets, creative experimentation, and rotating player
-          events.
-        </p>
-        <div aria-label="Primary actions" class="hero-actions">
-<a class="button button-primary" href="/download">
-<img alt="" class="button-icon" src="/assets/icons/download-dark.svg"/>
-            Download Launcher
-          </a>
-</div>
-</div>
-<div aria-hidden="true" class="hero-art" data-reveal="">
-<div class="orbit-card compact-orbit">
-<img alt="" class="hero-server-icon" src="/assets/brand/server-logo-hero.png"/>
-</div>
-<div class="stat-strip season-strip">
-<span class="stat-label">Current Season</span>
-<span class="stat-value">Season 4</span>
-</div>
-</div>
-</section>
-<section class="site-shell section feature-section">
-<div class="section-heading" data-reveal="">
-<h2 class="section-title">Your Factory. Your Empire.</h2>
-</div>
-<div aria-label="Capital Industries core features" class="feature-grid-three" data-reveal="">
-<article class="feature-tile">
-<div class="feature-icon">⚙</div>
-<h3 class="feature-title">Factory progression</h3>
-<p class="feature-text">
-            Scale your factory, Grow your industry, From workshop 
-            to empire, Build beyond starter machines
-          </p>
-</article>
-<article class="feature-tile">
-<div class="feature-icon">☰</div>
-<h3 class="feature-title">Player economy</h3>
-<p class="feature-text">
-            Trade like an industrialist, Run the market, Profit 
-            from production, Compete through trade.
-          </p>
-</article>
-<article class="feature-tile">
-<div class="feature-icon">⬡</div>
-<h3 class="feature-title">Protected building</h3>
-<p class="feature-text">
-            Build with confidence, Protect your empire, Claim 
-            your industrial zone, Secure your factory
-          </p>
-</article>
-</div>
-<div class="feature-support-block" data-reveal="">
-<h3 class="feature-support-title">Also included</h3>
-<div aria-label="Additional included features" class="feature-grid-four">
-<article class="feature-tile feature-tile-small">
-<div class="feature-icon"><img alt="" src="/assets/icons/creative.svg"/></div>
-<h3 class="feature-title">Creative dimension</h3>
-<p class="feature-text">
-            Your own plot to freely experiment, optimize builds,
-            and save schematics in a creative environment.
-          </p>
-</article>
-<article class="feature-tile feature-tile-small">
-<div class="feature-icon"><img alt="" src="/assets/icons/events.svg"/></div>
-<h3 class="feature-title">Events and seasons</h3>
-<p class="feature-text">
-            Aeronautics races, vehicle trials, and rotating seasonal
-            challenges that shake up the server meta.
-          </p>
-</article>
-<article class="feature-tile feature-tile-small">
-<div class="feature-icon"><img alt="" src="/assets/icons/quests.svg"/></div>
-<h3 class="feature-title">Daily quests</h3>
-<p class="feature-text">
-            Small daily objectives that give your empire a steady
-            boost and keep progression moving between big projects.
-          </p>
-</article>
-<article class="feature-tile feature-tile-small">
-<div class="feature-icon"><img alt="" src="/assets/icons/community.svg"/></div>
-<h3 class="feature-title">Community projects</h3>
-<p class="feature-text">
-            Server-wide builds and collaborations so there is always
-            something new to join and the fun never really ends.
-          </p>
-</article>
-</div>
-</div>
-</section>
+<main id="main" class="site-shell compact-rail">
+  <section class="compact-masthead" aria-labelledby="home-title">
+    <h1 class="hero-title" id="home-title"><span class="title-capital">Capital</span>
+      <span class="title-industries">Industries</span></h1>
+    <p class="compact-version">Season 5 <span aria-hidden="true">·</span> Minecraft 1.21.1</p>
+  </section>
+
+  <section class="download-rail" aria-labelledby="install-title">
+    <h2 id="install-title">Install the pack</h2>
+    <div class="download-rail-actions">
+      <a class="rail-button rail-primary" href="/download/">
+        <img src="/assets/icons/download-dark.svg" alt="">Download launcher
+      </a>
+      <a class="rail-button" href="https://launcher.capitalindustries.net/api/active/curseforge">
+        <img src="/assets/icons/download.svg" alt="">Download mods ZIP
+      </a>
+    </div>
+  </section>
+
+  <section class="compact-reading" aria-labelledby="about-title">
+    <h2 id="about-title">About Season 5</h2>
+    <p>Build Create factories, haul resources by train or aircraft, and trade with other players. Ores are finite, so where you mine and how you move materials matter.</p>
+  </section>
+
+  <section class="compact-reading compact-wiki" aria-labelledby="wiki-title">
+    <h2 id="wiki-title">Custom Mods Wiki</h2>
+    <p>Short player guides for the mods made for Capital Industries.</p>
+    <span class="wiki-note">Coming later</span>
+  </section>
 </main>
 <footer class="footer">
 <div class="site-shell footer-inner">
-<span>Capital Industries · Season 4 Modded Minecraft</span>
+<span>Capital Industries · Season 5 Modded Minecraft</span>
 <nav aria-label="Footer links" class="footer-links">
 <a href="/download">Launcher</a>
 <a href="/store">Ranks</a>
@@ -154,6 +85,5 @@
 <script defer src="/assets/site-nav.js"></script>
 <script type="module" src="/assets/auth-client.js"></script>
 <script type="module" src="/assets/profile-setup.js"></script>
-<script defer src="/assets/site.js"></script>
 </body>
 </html>

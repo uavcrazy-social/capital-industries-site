@@ -195,9 +195,11 @@
     });
   }
 
-  initializeAmbientGlow();
   initializeCopyButtons();
   initializeDownloadChecks();
-  initializeRevealAnimations();
-  initializeNavigationEnhancements();
+  if (!document.body.classList.contains("compact-theme")) {
+    initializeAmbientGlow();
+    initializeRevealAnimations();
+    initializeNavigationEnhancements();
+  }
 }());

@@ -4,10 +4,6 @@
   function getNavKey() {
     const path = window.location.pathname.replace(/\/$/, "") || "/";
 
-    if (path === "/download" || path.startsWith("/download/")) {
-      return "play";
-    }
-
     if (path === "/store" || path.startsWith("/store/")) {
       return "store";
     }

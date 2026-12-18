@@ -1,0 +1,148 @@
+/* Shared presentation. Existing authentication, downloads and commerce are separate. */
+.compact-theme {
+  background: var(--bg);
+}
+.compact-theme :where(*, *::before, *::after) {
+  animation: none !important;
+  transition: none !important;
+}
+.compact-theme .site-header {
+  position: static;
+  background: var(--bg-2);
+  backdrop-filter: none;
+}
+.compact-theme .navbar {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 10px;
+  gap: 8px 16px;
+}
+.compact-theme .navbar > .brand { flex: none; }
+.compact-theme .nav-links {
+  flex: 1 1 auto;
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+.compact-theme .compact-brand-title { line-height: 1; }
+.compact-theme .nav-link { transform: none; }
+.compact-theme .nav-link-cta { background: var(--orange); }
+.compact-theme .nav-link-cta:hover, .compact-theme .nav-link-cta:focus-visible { background: var(--orange-bright); }
+.compact-theme .brand-icon { border-radius: 5px; box-shadow: none; }
+.compact-theme .compact-rail {
+  max-width: 930px;
+  min-height: 0;
+  padding: clamp(26px, 6vw, 58px) 0 26px;
+}
+.compact-masthead { padding: 2px 0 27px; text-align: center; }
+.compact-masthead .hero-title {
+  font-size: clamp(3rem, 8.4vw, 6rem);
+  font-weight: 850;
+  -webkit-text-stroke: 0;
+  line-height: .95;
+  letter-spacing: -.06em;
+}
+.compact-theme .title-capital { display: block; color: var(--text); }
+.compact-theme .title-industries { display: block; color: var(--orange); }
+.compact-version { margin: 13px 0 0; color: var(--muted); font-weight: 650; font-size: .93rem; }
+.compact-version span { margin-inline: .2em; }
+.download-rail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--orange);
+  background: var(--panel-solid);
+}
+.compact-rail h2 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
+.download-rail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-2);
+  color: var(--text);
+  font-weight: 750;
+  text-decoration: none;
+  text-align: center;
+}
+.rail-button img { flex: 0 0 auto; width: 17px; height: 17px; }
+.rail-primary { background: var(--orange); color: #14100b; border-color: var(--orange); }
+.rail-button:hover { text-decoration: underline; border-color: var(--orange-bright); }
+.rail-button:focus-visible { outline: 2px solid var(--orange-bright); outline-offset: 3px; }
+.compact-reading { padding: 21px 0 0; }
+.compact-reading p { max-width: 66ch; margin: 7px 0 0; line-height: 1.55; color: var(--muted); }
+.compact-wiki { margin-top: 21px; border-top: 1px solid var(--line); }
+.wiki-note { display: inline-block; margin-top: 6px; font-size: .85rem; color: var(--muted); }
+.compact-theme .footer { margin-top: 24px; padding-block: 16px 22px; }
+@media (max-width: 560px) {
+  .compact-theme .nav-links { flex-basis: 100%; }
+  .compact-theme .nav-divider { display: none; }
+  .download-rail { align-items: stretch; }
+  .download-rail-actions { width: 100%; }
+  .rail-button { flex: 1 1 140px; }
+}
+
+/* Short, consistent entry points for the linked pages. */
+html:has(.compact-theme) { scroll-behavior: auto; }
+.compact-subpage main { min-height: 0; }
+.compact-subpage main > .site-shell { max-width: 930px; }
+.compact-subpage .hero-compact { display: block; padding: clamp(23px, 5vw, 44px) 0 16px; }
+.compact-subpage .page-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 6.5vw, 4.7rem);
+  line-height: 1.03;
+  letter-spacing: -.055em;
+}
+.compact-subpage .hero-compact .eyebrow { margin-bottom: 7px; }
+.compact-subpage .tagline { margin-top: 10px; max-width: 63ch; }
+.compact-subpage .hero-actions { margin-top: 16px; gap: 8px; }
+.compact-subpage main > .section { padding: 0 0 12px; }
+.compact-subpage .play-steps { gap: 10px; }
+.compact-subpage .play-step,
+.compact-subpage .rank-card,
+.compact-subpage .account-panel,
+.compact-subpage .notice {
+  border-radius: 4px;
+  border-color: var(--line);
+  box-shadow: none;
+  background: var(--panel-solid);
+}
+.compact-subpage .play-step { padding: 15px 17px; }
+.compact-subpage .play-step:first-child { border-top: 2px solid var(--orange); }
+.compact-subpage .play-step .status-pill {
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.compact-subpage .compact-title { margin: 3px 0 10px; font-size: 1.25rem; letter-spacing: -.025em; }
+.compact-subpage .play-step .actions { gap: 8px; }
+.compact-subpage .play-download-note { color: var(--muted); }
+.compact-subpage .copy-line { margin-top: 3px; padding: 0; border: 0; background: none; }
+.compact-subpage .button { min-height: 44px; border-radius: 4px; box-shadow: none; }
+.compact-subpage .button:hover, .compact-subpage .button:focus-visible { transform: none; }
+.compact-subpage .button-primary { background: var(--orange); }
+.compact-subpage .button-primary:hover, .compact-subpage .button-primary:focus-visible { background: var(--orange-bright); }
+.compact-subpage .button:focus-visible { outline: 2px solid var(--orange-bright); outline-offset: 3px; }
+.compact-subpage .account-layout { margin-inline: 0; width: min(100%, 660px); }
+.compact-subpage .account-panel { padding: 17px; }
+.compact-subpage .account-loading-panel { min-height: 0; }
+.compact-subpage .account-layout ~ .notice, .compact-subpage .notice { margin-top: 0; margin-bottom: 10px; }
+.compact-subpage .rank-grid { margin-top: 12px; gap: 10px; }
+.compact-subpage .rank-card { padding: 16px; }
+.compact-subpage .rank-card:hover { transform: none; }
+@media (max-width: 680px) {
+  .compact-theme .nav-account-slot { min-width: 0; }
+  .compact-subpage .play-step .actions > .button,
+  .compact-subpage .hero-actions > .button { width: auto; flex: 0 1 auto; }
+}

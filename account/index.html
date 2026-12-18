@@ -14,19 +14,21 @@
 <link href="/account/" rel="prefetch"/>
 <meta content="#ff8a18" name="theme-color"/>
 <link href="/assets/site.css" rel="stylesheet"/>
+<link href="/assets/compact-rail.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="compact-theme compact-subpage">
 <header class="site-header">
 <div class="site-shell navbar">
 <a aria-label="Capital Industries home" class="brand" href="/">
 <img alt="" class="brand-icon" height="40" src="/assets/brand/server-icon.png" width="40"/>
 <span class="brand-text">
-<span class="brand-title">Capital Industries</span>
-<span class="brand-subtitle">Season 4</span>
+<span class="brand-title compact-brand-title">
+<span class="title-capital">Capital</span>
+<span class="title-industries">Industries</span>
+</span>
 </span>
 </a>
 <nav aria-label="Primary navigation" class="nav-links">
-<a class="nav-link nav-link-cta" data-nav-key="play" href="/download"><img alt="" class="nav-icon nav-icon-play" src="/assets/icons/play.svg"/> Play</a>
 <a class="nav-link" data-nav-key="map" href="https://map.capitalindustries.net/" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/brand/bluemap-logo.png"/> Map</a>
 <a class="nav-link" data-nav-key="discord" href="https://discord.gg/jj7fFEYYfk" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/brand/discord-logo.png"/> Discord</a>
 <a class="nav-link" data-nav-key="donate" href="https://ko-fi.com/dtmpro621" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/icons/kofi.svg"/> Donate</a>
@@ -38,22 +40,20 @@
 </header>
 <main>
 <section class="site-shell hero hero-compact">
-<div data-reveal="">
-<p class="eyebrow">Capital Industries</p>
+<div>
 <h1 class="page-title" id="account-hero-title">Account</h1>
 <p class="tagline" hidden id="account-hero-tagline"></p>
 </div>
 </section>
 <section class="site-shell section">
-<div class="notice account-service-warning" hidden id="account-service-warning" data-reveal="">
+<div class="notice account-service-warning" hidden id="account-service-warning">
 Account services are not available right now.
 </div>
-<div class="notice" hidden id="account-checkout-notice" data-reveal="">
+<div class="notice" hidden id="account-checkout-notice">
 <strong>Account required to buy ranks.</strong> Sign in below, confirm your in-game name in the popup, then return to the store.
 </div>
-<div class="account-layout" data-reveal="">
+<div class="account-layout">
 <article class="panel account-panel account-loading-panel" id="account-loading-panel" aria-busy="true">
-<p class="eyebrow">Account</p>
 <h2 class="link-title">Loading your account</h2>
 <p class="link-text">Checking your sign-in status…</p>
 </article>
@@ -126,7 +126,7 @@ Continue with Discord
 </main>
 <footer class="footer">
 <div class="site-shell footer-inner">
-<span>Capital Industries Season 4</span>
+<span>Capital Industries · Season 5</span>
 <nav aria-label="Footer links" class="footer-links">
 <a href="https://discord.gg/jj7fFEYYfk" rel="noopener noreferrer" target="_blank">Discord</a>
 <a href="https://map.capitalindustries.net/" rel="noopener noreferrer" target="_blank">Map</a>
