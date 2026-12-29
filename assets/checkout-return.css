@@ -1,0 +1,16 @@
+.checkout-return { display: flex; flex-direction: column; min-height: 100vh; }
+.checkout-main { flex: 1; display: grid; place-items: center; padding: clamp(28px, 7vw, 76px) 18px; }
+.checkout-card { width: min(100%, 600px); padding: clamp(24px, 5vw, 42px); border: 1px solid var(--line); border-top: 2px solid var(--orange); background: var(--panel-solid); border-radius: 8px; }
+.checkout-kicker { display: block; color: var(--orange-bright); font-size: .8rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.checkout-symbol { display: grid; place-items: center; width: 48px; height: 48px; margin-block: 20px 12px; color: var(--orange-bright); border: 1px solid var(--line-strong); border-radius: 8px; background: rgba(255, 138, 24, .08); font-size: 1.8rem; }
+.checkout-card h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.025em; }
+.checkout-intro, .checkout-note { color: var(--muted); line-height: 1.65; margin: 0; }
+.checkout-instructions { margin-block: 24px 18px; padding: 16px 18px; border: 1px solid var(--line); background: var(--bg-2); border-radius: 6px; }
+.checkout-instructions h2 { font-size: 1rem; margin: 0 0 8px; }
+.checkout-instructions ol { padding-left: 1.2rem; margin: 0; line-height: 1.5; }
+.checkout-instructions li + li { margin-top: 7px; }
+.checkout-note { font-size: .88rem; }
+.checkout-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+.checkout-close { margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
+.checkout-return .footer { margin-top: 0; }
+@media (max-width: 480px) { .checkout-actions .rail-button { flex: 1 1 100%; } }
