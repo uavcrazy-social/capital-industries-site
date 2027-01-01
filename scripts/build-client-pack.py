@@ -39,8 +39,17 @@ def validate(manifest):
 def notes(m):
     return {'version':version(m['version']), 'notes':str(m['pack'].get('notes') or 'No release notes provided.')[:4000]}
 
+def mod_credits(manifest):
+    known = (
+        ('xaerominimap-', "Xaero's Minimap", 'https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap'),
+        ('xaeroworldmap-', "Xaero's World Map", 'https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map'),
+    )
+    names = [e['path'].casefold().removeprefix('mods/') for e in manifest['files']
+             if e['path'].casefold().startswith('mods/') and e['path'].casefold().endswith('.jar')]
+    return [(title, url) for prefix, title, url in known if any(n.startswith(prefix) for n in names)]
+
 def assemble(m, target):
-    v=validate(m)
+    v=validate(m); credits=mod_credits(m)
     with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
         for e in m['files']:
             path=e['path']; digest=hashlib.sha256(); size=0
@@ -52,8 +61,11 @@ def assemble(m, target):
                     digest.update(chunk); out.write(chunk)
             if size!=e['size'] or digest.hexdigest()!=e['sha256']: raise ValueError('Asset mismatch: '+path)
         p=m['pack']; z.writestr('CCI-README.txt',f"Capital Industries Season 5 - {v}\nMinecraft {p['minecraft']} / NeoForge {p['neoforge']}\n\nInstall this exact NeoForge version and create a separate Minecraft game directory. Extract this ZIP into the game directory (mods, config, resourcepacks, options.txt). Launch that installation, then join play.capitalindustries.net. A Java Edition account is required. Do not merge unrelated mods.\n\nUpdate notes: {p.get('notes','')}\n")
+        if credits:
+            z.writestr('CCI-CREDITS.txt', 'Mod credits\n' + ''.join(f'{title} by xaero96: {url}\n' for title, url in credits))
     with zipfile.ZipFile(target) as z:
         expected={e['path'] for e in m['files']}|{'CCI-README.txt'}
+        if credits: expected.add('CCI-CREDITS.txt')
         if len(z.namelist())!=len(expected) or set(z.namelist())!=expected or z.testzip() is not None: raise ValueError('ZIP verification failed')
     with open(target,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 
@@ -86,7 +98,9 @@ def main():
         else:
             digest=assemble(m,zip_path); size=zip_path.stat().st_size
         data=dict(version=v,minecraft=m['pack']['minecraft'],neoforge=m['pack']['neoforge'],zipName=name,sha256=digest,size=size,manifestSha256=manifest_digest,history=entries)
-        body='Current CCI client pack. Extract into a dedicated NeoForge game directory. Previous changelogs remain below.\n\n'+ '\n\n'.join('### '+x['version']+'\n'+x['notes'] for x in entries)+'\n\n<!-- CCI_PACK_METADATA_BASE64:'+base64.b64encode(json.dumps(data,ensure_ascii=False).encode()).decode()+' -->\n'
+        credits=mod_credits(m)
+        credit_notes=('\n\n### Mod credits\n' + '\n'.join(f'- [{title}]({url}) by xaero96' for title, url in credits)) if credits else ''
+        body='Current CCI client pack. Extract into a dedicated NeoForge game directory. Previous changelogs remain below.'+credit_notes+'\n\n'+ '\n\n'.join('### '+x['version']+'\n'+x['notes'] for x in entries)+'\n\n<!-- CCI_PACK_METADATA_BASE64:'+base64.b64encode(json.dumps(data,ensure_ascii=False).encode()).decode()+' -->\n'
         body_path=pathlib.Path(tmp)/'notes.md'; body_path.write_text(body,encoding='utf-8')
         # Do not publish a pack which ceased being active during assembly.
         if get_json('/api/active')!=m: raise ValueError('Active pack changed while assembling; retry next run')
