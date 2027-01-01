@@ -1,0 +1,28 @@
+name: Publish current client ZIP
+
+on:
+  push:
+    paths:
+      - .github/workflows/client-pack.yml
+      - scripts/build-client-pack.py
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cci-current-client-zip
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish current client archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build-client-pack.py
