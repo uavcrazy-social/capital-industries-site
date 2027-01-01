@@ -15,8 +15,9 @@
 <meta content="#ff8a18" name="theme-color"/>
 <link href="/assets/site.css" rel="stylesheet"/>
 <link href="/assets/compact-rail.css?v=wiki-nav-2" rel="stylesheet"/>
+<link href="/assets/cci-landing.css?v=1" rel="stylesheet"/>
 </head>
-<body class="compact-theme s5-home">
+<body class="compact-theme cci-landing cci-home">
 <header class="site-header">
 <div class="site-shell navbar">
 <a aria-label="Capital Industries home" class="brand" href="/">
@@ -28,7 +29,8 @@
 </span>
 </span>
 </a>
-<nav aria-label="Primary navigation" class="nav-links">
+<button class="cci-menu" type="button" aria-controls="cci-main-nav" aria-expanded="false"><span class="cci-menu-icon" aria-hidden="true"><i></i><i></i></span>Menu</button>
+<nav id="cci-main-nav" aria-label="Primary navigation" class="nav-links">
 <a class="nav-link" data-nav-key="wiki" href="/wiki/">Wiki</a>
 <a class="nav-link nav-icon-only" data-nav-key="map" aria-label="Map" title="Map" href="https://map.capitalindustries.net/" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/brand/bluemap-logo.png"/></a>
 <a class="nav-link nav-icon-only" data-nav-key="discord" aria-label="Discord" title="Discord" href="https://discord.gg/NHvuTgPZEm" rel="noopener noreferrer" target="_blank"><img alt="" class="nav-icon" src="/assets/brand/discord-mark.webp"/></a>
@@ -39,39 +41,45 @@
 </nav>
 </div>
 </header>
-<main id="main" class="site-shell compact-rail">
-  <section class="compact-masthead" aria-labelledby="home-title">
-    <h1 class="hero-title" id="home-title"><span class="title-capital">Capital</span>
-      <span class="title-industries">Industries</span></h1>
-    <p class="compact-version">Season 5 <span aria-hidden="true">·</span> Minecraft 1.21.1</p>
+<main id="main" class="site-shell cci-home-main">
+  <section class="cci-hero" aria-labelledby="home-title">
+    <div class="cci-overline"><span class="cci-season-dot" aria-hidden="true"></span>SEASON 5 <span class="cci-divider" aria-hidden="true"></span> MINECRAFT 1.21.1</div>
+    <h1 id="home-title">Build a factory.<br/><span>Run a business.</span></h1>
+    <p class="cci-lead">A Create multiplayer survival server built around automation, trade and industry.</p>
+    <div class="cci-cta-row">
+      <a class="cci-button cci-primary" href="/download/">Play Season 5 <span aria-hidden="true">↗</span></a>
+      <a class="cci-button cci-secondary" href="/download/#manual-client-pack">Manual ZIP</a>
+    </div>
+    <div class="cci-meta">Free to join <span aria-hidden="true">·</span> Java Edition <span aria-hidden="true">·</span> NeoForge</div>
   </section>
-
-  <section class="download-rail" aria-labelledby="install-title">
-    <h2 id="install-title">Install the CCI Launcher</h2>
-    <div class="download-rail-actions">
-      <a class="rail-button rail-primary" href="https://github.com/uavcrazy-social/capital-industries-site/releases/download/launcher-v2.1.12/CCI.Launcher-2.1.12-win-x64.exe"><img src="/assets/icons/download-dark.svg" alt="">Download for Windows</a>
-      <a class="rail-button" href="/download/">How to join</a>
+  <section class="cci-feature-section" aria-labelledby="experience-title">
+    <div class="cci-section-heading"><h2 id="experience-title">The industrial experience.</h2></div>
+    <div class="cci-feature-grid">
+      <article class="cci-feature">
+        <span class="cci-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 3V8l6 4V3h4l2 18z"/><path d="M7 17h2m3 0h2m3 0h2"/></svg></span>
+        <h3>Finite resources</h3>
+        <p>Mine, transport and automate. Every resource has a purpose and a cost.</p>
+      </article>
+      <article class="cci-feature">
+        <span class="cci-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18M6 15l5-5 4 3 6-7m-5 0h5v5"/></svg></span>
+        <h3>Player-run markets</h3>
+        <p>Trade real items, fill orders and build your fortune through demand.</p>
+      </article>
+      <article class="cci-feature">
+        <span class="cci-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5zM3 8v8l9 5 9-5V8m-9 5v8"/><path d="m7.5 5.5 9 5"/></svg></span>
+        <h3>Creative plots</h3>
+        <p>Design and test your factories in Creative, then return to Survival.</p>
+      </article>
     </div>
   </section>
-
-  <section class="compact-reading" aria-labelledby="about-title">
-    <h2 id="about-title">About Capital Industries</h2>
-    <p>Capital Industries is a factory and automation tycoon built around Create. Start in survival, build your first factory, and trade goods with other players. The bigger your factory gets, the more resources you need to keep it running and climb the leaderboard.</p>
-  </section>
-
-  <section class="compact-reading" aria-labelledby="season-title">
-    <h2 id="season-title">What’s New in Season 5</h2>
-    <p>Season 5 will have a finite supply of raw materials. No infinite cobblestone generators, and no making ores from nothing. You’ll need to mine, haul, or trade for what your factory needs.</p>
-    <p>Auction House will feature realistic stock market trading. Redeem shares for actual items, watch prices soar as demand rises, or just day trade the trends.</p>
-  </section>
-
+  <div class="cci-bottom-line"><span>Capital Industries <span aria-hidden="true">/</span> Season 5</span><a href="https://discord.gg/NHvuTgPZEm" target="_blank" rel="noopener noreferrer">Join the community <span aria-hidden="true">↗</span></a></div>
 </main>
 <footer class="footer">
 <div class="site-shell footer-inner">
-<span>Capital Industries · Season 5 Modded Minecraft</span>
+<span>Capital Industries · Season 5</span>
 <nav aria-label="Footer links" class="footer-links">
 <a href="/download/">How to join</a>
-<a href="/store">Ranks</a>
+<a href="/store">Store</a>
 <a href="https://map.capitalindustries.net/" rel="noopener noreferrer" target="_blank">Live Map</a>
 <a href="https://discord.gg/NHvuTgPZEm" rel="noopener noreferrer" target="_blank">Discord</a>
 </nav>
@@ -81,5 +89,6 @@
 <script defer src="/assets/site-nav.js?v=wiki-nav-2"></script>
 <script type="module" src="/assets/auth-client.js"></script>
 <script type="module" src="/assets/profile-setup.js"></script>
+<script defer src="/assets/cci-landing.js?v=1"></script>
 </body>
 </html>
