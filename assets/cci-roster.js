@@ -8,6 +8,7 @@
   const total = panel.querySelector('[data-roster-total]');
   const offlineList = panel.querySelector('[data-roster-offline-list]');
   const offlineNote = panel.querySelector('[data-roster-offline-note]');
+  const offlineDisclosure = panel.querySelector('[data-roster-offline-disclosure]');
   const onlineHeading = panel.querySelector('[data-roster-online-heading]');
   const offlineHeading = panel.querySelector('[data-roster-offline-heading]');
   const note = panel.querySelector('[data-roster-note]');
@@ -27,6 +28,8 @@
     list.replaceChildren();
     offlineList.replaceChildren();
     total.textContent = '—';
+    panel.dataset.community = 'unknown';
+    offlineDisclosure.hidden = true;
     offlineNote.textContent = 'Offline roster unavailable.';
     onlineHeading.textContent = 'Online';
     offlineHeading.textContent = 'Offline';
@@ -91,7 +94,7 @@
     const detail = players.online === 0 ? 'No players online.' :
       !visible.length ? 'Player names unavailable.' :
       visible.length < players.online ? `${visible.length} public name${visible.length === 1 ? '' : 's'} shown.` : '';
-    setState('online', 'Online', `${players.online} / ${players.max}`, detail);
+    setState('online', 'Online', String(players.online), detail);
     onlineHeading.textContent = `Online — ${players.online}`;
     list.append(...visible.map(renderPlayer));
   }
@@ -127,8 +130,10 @@
       visible === 0 ? 'Public names unavailable.' :
       visible < actual ? `${visible} public name${visible === 1 ? '' : 's'} shown.` : '';
     setState(data.status, data.status === 'online' ? 'Online' : 'Offline',
-      `${data.online} / ${data.max}`, detail(online.length,data.online,'No players online.'));
+      String(data.online), detail(online.length,data.online,'No players online.'));
     total.textContent = String(data.totalPlayers);
+    panel.dataset.community = 'known';
+    offlineDisclosure.hidden = offlineCount === 0;
     onlineHeading.textContent = `Online — ${data.online}`;
     offlineHeading.textContent = `Offline — ${offlineCount}`;
     offlineNote.textContent = detail(offline.length,offlineCount,'No offline players.');
