@@ -8,10 +8,6 @@
       return "wiki";
     }
 
-    if (path === "/store" || path.startsWith("/store/")) {
-      return "store";
-    }
-
     if (path === "/account" || path.startsWith("/account/")) {
       return "account";
     }
@@ -33,14 +29,7 @@
   function buildLoginButton() {
     const link = document.createElement("a");
     link.className = "nav-link nav-login-button";
-    const path = window.location.pathname;
-
-    if (path === "/store" || path.startsWith("/store/")) {
-      link.href =
-        "/account/?return=" + encodeURIComponent("/store/") + "&reason=checkout";
-    } else {
-      link.href = "/account/";
-    }
+    link.href = "/account/";
 
     link.textContent = "Login";
     return link;
