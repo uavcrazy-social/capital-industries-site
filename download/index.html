@@ -56,9 +56,30 @@
 <div class="actions no-top-margin">
 <a class="button button-primary" href="https://github.com/uavcrazy-social/capital-industries-site/releases/download/launcher-v2.1.12/CCI.Launcher-2.1.12-win-x64.exe"><img alt="" class="button-icon" src="/assets/icons/download-dark.svg"/> Download for Windows (64-bit)</a>
 </div>
-<p class="link-text play-download-note">Launcher 2.1.12 · Season 5 modpack 5.0.6</p>
+<p class="link-text play-download-note">Launcher 2.1.12 · <span id="launcher-pack-version">Season 5 modpack</span></p>
 <p class="link-text">Open the downloaded installer and follow the installation prompts.</p>
 <p class="link-text"><strong>Windows SmartScreen:</strong> If you see &ldquo;Windows protected your PC&rdquo;, make sure you downloaded the installer from the official link above. Select <strong>More info</strong>, then <strong>Run anyway</strong> at the bottom if you trust the file. Do not bypass unrelated security warnings.</p>
+</article>
+<article class="panel play-step" id="manual-client-pack">
+<div>
+<span class="status-pill">Alternative</span>
+<h2 class="section-title compact-title">Download the client modpack ZIP</h2>
+<p class="link-text">Can't use the CCI Launcher? Download the exact current client pack and install it manually with Minecraft: Java Edition.</p>
+</div>
+<div class="actions no-top-margin">
+<a class="button button-ghost button-disabled" id="manual-pack-button" aria-disabled="true">Checking current ZIP&hellip;</a>
+</div>
+<p class="link-text play-download-note" id="manual-pack-status" role="status">Checking the latest verified archive.</p>
+<p class="link-text"><strong>Manual installation:</strong> Install NeoForge <span id="manual-loader">for Minecraft 1.21.1</span>, create a separate game directory in your preferred launcher, and extract the ZIP into that directory. Launch that installation and join <strong>play.capitalindustries.net</strong>. For later updates, use the latest ZIP in a fresh instance or replace the old managed mod files. Keep your saves and personal data.</p>
+<div id="manual-latest-notes" hidden>
+<h3 class="section-title compact-title">Latest update</h3>
+<p class="link-text" id="manual-current-notes" style="white-space:pre-wrap"></p>
+</div>
+<details id="manual-history" hidden>
+<summary class="link-text" style="cursor:pointer;font-weight:600">All modpack changelogs</summary>
+<div id="manual-history-list"></div>
+</details>
+<noscript><p class="link-text"><a href="https://github.com/uavcrazy-social/capital-industries-site/releases/tag/client-pack-current">View the latest client ZIP and all release notes on GitHub.</a></p></noscript>
 </article>
 <article class="panel play-step">
 <div>
@@ -109,5 +130,6 @@
 <script type="module" src="/assets/auth-client.js"></script>
 <script type="module" src="/assets/profile-setup.js"></script>
 <script defer src="/assets/site.js"></script>
+<script defer src="/assets/client-pack.js"></script>
 </body>
 </html>
