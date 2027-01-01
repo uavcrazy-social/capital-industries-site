@@ -10,7 +10,7 @@ MARK = re.compile(r'<!-- CCI_PACK_METADATA_BASE64:([A-Za-z0-9+/=]+) -->')
 MAX_FILES, MAX_BYTES = 1500, 3 * 1024**3
 
 def request(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'CCI manual client pack publisher','Accept':'application/json, */*'}), timeout=90)
+    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'CCI manual client pack publisher','Accept':'application/json, */*','X-CCI-Asset-Retirement':'2'}), timeout=90)
 
 def get_json(path):
     with request(BASE+path) as f:
