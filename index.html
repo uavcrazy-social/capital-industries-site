@@ -14,7 +14,7 @@
 <meta content="#ff8a18" name="theme-color"/>
 <link href="/assets/site.css" rel="stylesheet"/>
 <link href="/assets/compact-rail.css?v=wiki-nav-2" rel="stylesheet"/>
-<link href="/assets/cci-landing.css?v=1" rel="stylesheet"/>
+<link href="/assets/cci-landing.css?v=2" rel="stylesheet"/>
 </head>
 <body class="compact-theme cci-landing cci-home">
 <header class="site-header">
@@ -38,7 +38,8 @@
 </div>
 </header>
 <main id="main" class="site-shell cci-home-main">
-  <section class="cci-hero" aria-labelledby="home-title">
+  <section class="cci-hero cci-hero-with-roster" aria-labelledby="home-title">
+    <div class="cci-hero-copy">
     <div class="cci-overline"><span class="cci-season-dot" aria-hidden="true"></span>SEASON 5 <span class="cci-divider" aria-hidden="true"></span> MINECRAFT 1.21.1 <span class="cci-divider" aria-hidden="true"></span> NEOFORGE <span class="cci-divider" aria-hidden="true"></span> EST. MAR 2026</div>
     <h1 id="home-title">Capital<br/><span>Industries</span></h1>
     <p class="cci-lead">A modded Minecraft server centered around Create, factories and a player-run economy.</p>
@@ -46,6 +47,17 @@
       <a class="cci-button cci-primary" href="/download/">Play Season 5 <span aria-hidden="true">↗</span></a>
       <a class="cci-button cci-secondary" href="/download/#manual-client-pack">Manual ZIP</a>
     </div>
+    </div>
+    <aside id="cci-online-roster" class="cci-online-roster" data-state="loading" aria-labelledby="cci-roster-title">
+      <div class="cci-roster-heading">
+        <h2 id="cci-roster-title">Players online</h2>
+        <span class="cci-roster-status"><span class="cci-roster-dot" aria-hidden="true"></span><span data-roster-status>Checking…</span></span>
+      </div>
+      <div class="cci-roster-count" data-roster-count aria-live="polite">—</div>
+      <ul class="cci-roster-list" data-roster-list aria-label="Currently visible players"></ul>
+      <p class="cci-roster-note" data-roster-note>Checking server status…</p>
+      <noscript><p class="cci-roster-note">Enable JavaScript for the live roster.</p></noscript>
+    </aside>
   </section>
   <section class="cci-feature-section" aria-labelledby="experience-title">
     <div class="cci-section-heading"><h2 id="experience-title">Season 5 features</h2></div>
@@ -81,5 +93,6 @@
 </footer>
 <script defer src="/assets/site-nav.js?v=wiki-nav-2"></script>
 <script defer src="/assets/cci-landing.js?v=1"></script>
+<script defer src="/assets/cci-roster.js?v=1"></script>
 </body>
 </html>

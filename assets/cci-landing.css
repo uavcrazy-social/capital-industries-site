@@ -125,3 +125,35 @@
  .cci-landing .footer-inner { align-items:flex-start; font-size:.8rem; }
 }
 @media(max-width:360px){.cci-landing .site-shell{width:calc(100% - 28px)}.cci-cta-row .cci-button{width:100%}.cci-overline{font-size:.65rem;gap:6px}.cci-route{padding-inline:12px}}
+
+/* Public network roster: separate from the headline and responsive on phones. */
+.cci-hero-with-roster { display:grid; grid-template-columns:minmax(0,1fr) 320px; align-items:center; gap:clamp(30px,5vw,64px); }
+.cci-hero-copy { min-width:0; }
+.cci-online-roster { width:100%; min-width:0; max-width:420px; background:var(--cci-surface); border:1px solid var(--cci-border); border-radius:14px; padding:20px; color:var(--cci-light); box-sizing:border-box; }
+.cci-roster-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.cci-roster-heading h2 { font-size:.96rem; line-height:1.25; letter-spacing:-.015em; margin:0; font-weight:740; }
+.cci-roster-status { display:inline-flex; align-items:center; gap:6px; font-size:.75rem; color:var(--cci-muted); font-weight:650; }
+.cci-roster-dot { width:7px; height:7px; border-radius:50%; background:#777e87; flex:none; }
+.cci-online-roster[data-state="online"] .cci-roster-dot { background:#73d48d; box-shadow:0 0 0 3px #73d48d1c; }
+.cci-online-roster[data-state="online"] .cci-roster-status { color:#90dca3; }
+.cci-online-roster[data-state="offline"] .cci-roster-dot { background:#e47474; }
+.cci-online-roster[data-state="offline"] .cci-roster-status { color:#eb9999; }
+.cci-roster-count { margin-top:8px; font-size:2rem; font-weight:800; letter-spacing:-.05em; line-height:1.1; font-variant-numeric:tabular-nums; }
+.cci-roster-list { list-style:none; margin:12px 0 0; padding:10px 0 0; border-top:1px solid var(--cci-border); display:grid; gap:7px; max-height:194px; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; }
+.cci-roster-list:empty { display:none; }
+.cci-roster-player { display:flex; align-items:center; gap:9px; min-width:0; font-size:.88rem; line-height:1.3; padding:2px 0; }
+.cci-player-head { display:grid; place-items:center; flex:0 0 26px; width:26px; height:26px; border-radius:5px; background:#252a31; overflow:hidden; font-size:.75rem; text-transform:uppercase; color:var(--cci-muted); font-weight:700; }
+.cci-player-head > * { grid-area:1/1; }
+.cci-player-head img { width:26px; height:26px; object-fit:cover; image-rendering:pixelated; display:block; z-index:1; }
+.cci-player-head img[hidden] { display:none; }
+.cci-player-name { min-width:0; overflow-wrap:anywhere; }
+.cci-roster-note { margin:12px 0 0; font-size:.76rem; color:var(--cci-muted); line-height:1.4; }
+.cci-roster-note:empty { display:none; }
+@media(max-width:860px) {
+  .cci-hero-with-roster { grid-template-columns:1fr; gap:24px; }
+  .cci-online-roster { max-width:420px; }
+}
+@media(max-width:680px) {
+  .cci-online-roster { max-width:none; padding:16px; }
+  .cci-roster-count { font-size:1.75rem; }
+}
