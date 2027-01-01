@@ -14,7 +14,7 @@
 <meta content="#ff8a18" name="theme-color"/>
 <link href="/assets/site.css" rel="stylesheet"/>
 <link href="/assets/compact-rail.css?v=wiki-nav-2" rel="stylesheet"/>
-<link href="/assets/cci-landing.css?v=2" rel="stylesheet"/>
+<link href="/assets/cci-landing.css?v=3" rel="stylesheet"/>
 </head>
 <body class="compact-theme cci-landing cci-home">
 <header class="site-header">
@@ -49,13 +49,31 @@
     </div>
     </div>
     <aside id="cci-online-roster" class="cci-online-roster" data-state="loading" aria-labelledby="cci-roster-title">
-      <div class="cci-roster-heading">
-        <h2 id="cci-roster-title">Players online</h2>
-        <span class="cci-roster-status"><span class="cci-roster-dot" aria-hidden="true"></span><span data-roster-status>Checking…</span></span>
-      </div>
-      <div class="cci-roster-count" data-roster-count aria-live="polite">—</div>
-      <ul class="cci-roster-list" data-roster-list aria-label="Currently visible players"></ul>
-      <p class="cci-roster-note" data-roster-note>Checking server status…</p>
+      <details class="cci-roster-disclosure">
+        <summary class="cci-roster-summary">
+          <span class="cci-roster-heading">
+            <span class="cci-roster-title" id="cci-roster-title">Community</span>
+            <span class="cci-roster-status"><span class="cci-roster-dot" aria-hidden="true"></span><span data-roster-status>Checking…</span></span>
+          </span>
+          <span class="cci-roster-metrics" aria-live="polite">
+            <span><span class="cci-roster-count" data-roster-count>—</span><span class="cci-roster-label">Players online</span></span>
+            <span><span class="cci-roster-total" data-roster-total>—</span><span class="cci-roster-label">Season 5 players</span></span>
+            <span class="cci-roster-chevron" aria-hidden="true"></span>
+          </span>
+        </summary>
+        <div class="cci-roster-content">
+          <section aria-labelledby="cci-online-heading">
+            <h3 class="cci-roster-group-heading" id="cci-online-heading" data-roster-online-heading>Online</h3>
+            <ul class="cci-roster-list" data-roster-list aria-label="Online players"></ul>
+            <p class="cci-roster-note" data-roster-note>Checking server status…</p>
+          </section>
+          <section class="cci-roster-offline" aria-labelledby="cci-offline-heading">
+            <h3 class="cci-roster-group-heading" id="cci-offline-heading" data-roster-offline-heading>Offline</h3>
+            <ul class="cci-roster-list" data-roster-offline-list aria-label="Offline players"></ul>
+            <p class="cci-roster-note" data-roster-offline-note>Checking community status…</p>
+          </section>
+        </div>
+      </details>
       <noscript><p class="cci-roster-note">Enable JavaScript for the live roster.</p></noscript>
     </aside>
   </section>
@@ -93,6 +111,6 @@
 </footer>
 <script defer src="/assets/site-nav.js?v=wiki-nav-2"></script>
 <script defer src="/assets/cci-landing.js?v=1"></script>
-<script defer src="/assets/cci-roster.js?v=1"></script>
+<script defer src="/assets/cci-roster.js?v=2"></script>
 </body>
 </html>
